@@ -26,6 +26,8 @@ Read this whole file once. Open a reference when you reach its subject:
 | `structure` | you need to know exactly how designs, themes, pages, sections and elements relate, per language |
 | `shortcodes` | you write markup: the `[sk-…]` / `[el-…]` / `[gl-…]` syntax, parameters, loops |
 | `builtins` | you need a built-in `gl-…` code: what each one does and its parameters (headings, buttons, forms, menus, icons, blog list, charts…) |
+| `video` | you place a video: a background or banner loop, a clip in the text, a film the scroll bar plays, or a transparent one; and what to tell the owner to do with the file first |
+| `gallery` | you show the pictures of a media folder as a gallery: making one from a folder, titles and dates, keeping it in sync, and the layouts (grid, waves, 3D orbit, a globe that opens into a wall, or only the JSON to design your own) |
 | `theme-and-style` | you build the theme layout, colours, dark mode, responsive and right-to-left behaviour |
 | `content-and-data` | blog, categories, tags, menus, media, forms and data tables, SEO |
 | `blueprint` | you build a whole site at once with one document |
@@ -181,6 +183,19 @@ show the user the diff, then `apply_blueprint`. Use the granular tools for every
   a slug a person can read. **Link wherever you can**: every page and every blog post links to the pages it relates to, with a real
   `<a href>` (or `[gl-el-link]`) and words that say what the target is, as a path (`/pricing`), after checking the target exists. A page
   nothing links to is a page search engines will not value. `indexable: false` only for pages that must stay out of search.
+- **SEO and GEO files (made by the platform, never by you).** Every site serves three machine-readable documents on **its own domain**,
+  built per request from the pages you publish: `https://<domain>/sitemap.xml` (every published, public, `indexable` page in each
+  language), `https://<domain>/robots.txt` (the crawl rules; it ends with a `Sitemap:` line pointing at the sitemap) and
+  `https://<domain>/llms.txt` (what the site is and a link to each page with its description, for AI search and assistants).
+  Do not create pages or files for them: a page at `/sitemap.xml`, `/robots.txt` or `/llms.txt` is not needed and would not replace them.
+  What you control is their **input**: publish the page, keep `indexable` true for what should be found, write a real `seo.title` and
+  `seo.description` (they become the page's line in `llms.txt`), and never put signed-in pages in the public site (`audience:
+  "dashboard"` pages and `indexable: false` pages stay out of all three). For GEO also write clear, factual, self-contained copy
+  (who, what, where, prices only if the owner gave them) with headings that read as questions and answers, since that is what AI
+  search quotes. After publishing, check the three addresses open on the site's own domain; an address answers only while it
+  is attached to the site **and** verified (the site's free subdomain is verified from the start; a custom domain is verified only
+  after its DNS record is proved), so a custom domain still pending gets a 404 for all three - say so instead of promising it
+  (`get_site` lists the addresses). A suspended site serves none of them.
 - **Consistent.** Same spacing scale, same colours (use the brand variables, see `theme-and-style`), same button styles across
   sections. A site is a system, not a set of pages.
 - **Copy.** Write in the page's language, in the voice the site already has. No lorem ipsum in anything you hand over; if you do not
@@ -189,7 +204,7 @@ show the user the diff, then `apply_blueprint`. Use the granular tools for every
 ## 6. Tool map
 
 **Orient:** `get_site`, `get_guide`, `list_global_shortcodes`
-**Google:** `get_google_status` (the site's own verified `domain`, and whether the Analytics tag, the Search Console tag and the Business Profile are set) · `set_google_tags` (the GA4 `G-…` id and the Search Console verification value; refused until the site has its own verified domain, and needs the Google scope) · `setup_search_console` (verification, property and sitemap in one call) · `search_console_queries` (the keywords, pages, countries or devices the site is found by) · `setup_analytics` (finds or creates the GA4 property and stream and sets the tag) · `analytics_report` (users, sessions and views by page, source, country, device or day) · `business_reviews` (the Business Profile's newest reviews) · `reply_to_review` and `create_business_post` (both **public**: show the owner the text and get their agreement first). All the Google tools need a key with the **Google** scope
+**Google:** `get_google_status` (the site's own verified `domain`, and whether the Analytics tag, the Search Console tag and the Business Profile are set) · `set_google_tags` (the GA4 `G-…` id and the Search Console verification value; refused until the site has its own verified domain, and needs the Google scope) · `setup_search_console` (verification, property and sitemap in one call) · `search_console_queries` (the keywords, pages, countries or devices the site is found by) · `inspect_url` (is one page indexed, and why not; read-only) · `index_report` ("why pages aren't indexed": the site's addresses grouped by Google's status, with what to do; see `google`) · `page_speed` (the PageSpeed Insights result of a published page or post - Lighthouse scores and timings for mobile and desktop, its keywords, what Google shows it for; measured automatically after publish, `run: true` measures again; see `google`) · `setup_analytics` (finds or creates the GA4 property and stream and sets the tag) · `analytics_report` (users, sessions and views by page, source, country, device or day) · `business_info` (the business's phone, hours, address, website and category: read what the site holds, `source: "google"` to compare with the profile, `import: true` to refresh the site's copy; feeds the home page's LocalBusiness data and the `[gl-business-*]` shortcodes; see `google`) · `business_reviews` (the Business Profile's newest reviews) · `reply_to_review` and `create_business_post` (both **public**: show the owner the text and get their agreement first). All the Google tools need a key with the **Google** scope
 
 **Social feeds:** `get_social_status` (is YouTube / Instagram connected and synced, how many items, and the YouTube `playlists` to filter by; call it before using `[gl-youtube]`, `[gl-youtube-playlists]` or `[gl-instagram]`. Connecting and syncing need the owner in a browser, so tell them - you cannot do it)
 **Structure:** `list_designs` `get_design` `create_design` `update_design` `delete_design` · `set_site_frame` ·
@@ -197,8 +212,13 @@ show the user the diff, then `apply_blueprint`. Use the granular tools for every
 **Pieces:** `list_elements` `get_element` `create_element` `update_element` `archive_element` `delete_element` ·
 `list_sections` `get_section` `create_section` `update_section` `delete_section` `reorder_sections`
 **Pages:** `list_pages` `get_page` `render_page` `create_page` `update_page` `publish_page` `delete_page`
+**Redirects:** `list_redirects` `create_redirect` `update_redirect` `delete_redirect` (old address -> a page of this site, real 301; `old/*` moves a folder; see `google` for when)
+**Shop translations** (scope `shop`; only a site that opened its shop): `list_shop_products` `list_shop_categories` (names and ids, no prices) `get_shop_translation_info` `list_shop_translations` `set_shop_translations` `delete_shop_translations` (the catalog's name and description in other languages; an empty value removes one; never the shop's own language)
 **Navigation:** `list_menus` `get_menu` `create_menu` `update_menu` `set_menu_items` `delete_menu`
 **Media:** `list_media` `upload_media` `create_upload_link` `resize_media` `set_media_alt`
+**FAQ** (`faq` scope): `list_faq` `create_faq` `update_faq` `delete_faq` `list_faq_questions` `answer_faq_question` (mails the asker) `reject_faq_question`; `[gl-faq group="..."]` draws it - see `content-and-data`.
+
+**Galleries:** `list_galleries` `get_gallery` `preview_gallery_folder` `create_gallery` `update_gallery` `set_gallery_items` `sync_gallery` `delete_gallery` (a gallery follows one media folder; `[gl-gallery name="slug" model="..."]` shows it; see `gallery`)
 **Blog:** `list_posts` `get_post` `create_post` `update_post` `publish_post` · `list_categories` `create_category` `update_category` · `list_tags` `create_tag` `update_tag`
 **Data:** `list_collections` `get_collection` `create_collection` `update_collection`
 **Whole site:** `preview_blueprint` `apply_blueprint`

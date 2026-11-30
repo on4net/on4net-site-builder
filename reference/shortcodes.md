@@ -111,6 +111,7 @@ truth, with each one's parameters. The families:
 | Brand | `[gl-logo]` `[gl-logo-dark]` `[gl-logo-icon]` | the site's logo (switches with the theme), the dark-mode file, the favicon. Take `class` and `alt`. Never hard-code the logo. |
 | Menus | `[gl-menu-<slug>]` | a menu made with `create_menu` / `set_menu_items` - slug `main` is `[gl-menu-main]` |
 | Language | `[gl-lang-switcher]` `[gl-locale]` | the language switcher (empty on a one-language site); the current language's link prefix |
+| Navigation | `[gl-breadcrumb]` | breadcrumb trail Home › parents › current page (empty on the home page) |
 | Blog | `[gl-blog-list]` `[gl-blog-list layout="cards" limit="3" columns="title,excerpt,date" category="news"]` | the site's published posts in the page's language (drafts never appear), as a table or as linked cards - every parameter is in **The blog** below |
 | Data | `[gl-data-table table="slug" limit="5" columns="a,b" order="oldest" title="…"]` `[gl-feed source="…" field="…" limit="5"]` | a data table's entries, or an imported source's rows |
 | Social feeds | `[gl-youtube limit="6" playlist="Tutorials" columns="3"]` `[gl-youtube-playlists limit="6"]` `[gl-instagram limit="9" columns="3"]` | the owner's connected YouTube videos (optionally one playlist), playlists, and Instagram posts. Call `get_social_status` first: it says whether they are connected and synced and lists the exact playlist names. See `builtins` -> Social feeds. |

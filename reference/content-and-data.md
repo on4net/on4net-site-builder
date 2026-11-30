@@ -23,6 +23,7 @@ create_post {
   title: "How to choose a flat roof membrane",
   slug: "choose-flat-roof-membrane",
   content: "<p>…</p><h2>…</h2>…",
+  image: "/uploads/…",                       ← the HEADER PICTURE (upload_media first); publish_post refuses a post without one
   categoryId: "<id>", tagIds: ["<id>", "<id>"],
   seoTitle: "…(50-60 chars)", seoDescription: "…(150-160 chars)"
 }
@@ -30,6 +31,8 @@ create_post {
 
 Writing a post:
 
+- Every post has a **header picture** (`image`): it shows above the text, on the post's card and when the post is shared. Use a real,
+  relevant, light picture (`upload_media`, then `set_media_alt`); a draft may be saved without one, but it cannot be published without one.
 - The **title is the `<h1>`** - do not put another `<h1>` in the body; start sections at `<h2>`, then `<h3>`.
 - Open with the answer or the promise in the first two sentences; people and search engines both read them first.
 - Short paragraphs, lists where the content is a list, one idea per heading. 600-1,500 words for a substantial article; shorter is fine
@@ -115,9 +118,16 @@ an address and, when they know them, the latitude and longitude). Every page tha
   local business. Fill the address as one line: it is written as a street address, not split into city and postcode.
 ## Questions and answers
 
-The owner writes and answers questions in **FAQ** in the panel; shortcodes draw them. You can see what a site has with
-`list_global_shortcodes` (the codes) and `render_page` (what a page shows), but the answers themselves are panel work - tell the
-user where to add them instead of writing an FAQ as markup.
+The questions and answers live in **FAQ** (panel) and shortcodes draw them. With a key that holds the **`faq` scope** you write them
+yourself: `list_faq` first (so nothing is added twice), then `create_faq` / `update_faq` / `delete_faq` - an entry has a `group`
+(the list a shortcode names), a `language`, a `sortOrder` and `published` (false = draft). Without that scope (`get_site` shows
+what the key holds), tell the user to add them in the panel; never write an FAQ as markup.
+
+Visitors' questions: `list_faq_questions` (`status: "pending"` = waiting), then `answer_faq_question` or `reject_faq_question`.
+**Answering mails the answer to the person who asked** and (unless `publish: false`) adds it to the FAQ, so ask the user before
+answering anything you are not sure of. A key never sees the asker's name or email (they stay in the panel), is shown only
+confirmed questions, answers a `pending` question once (at most 30 answers an hour), and closes unwanted ones with
+`reject_faq_question` - it cannot delete them.
 
 ```
 [gl-faq group="general" title="Common questions"]        the answered questions, with the helpful buttons

@@ -85,11 +85,17 @@ parameter value (a `<form>` there is stripped).
 | `[gl-logo-icon]` | The favicon, as an image. |
 | `[gl-lang-switcher]` | The language switcher. Draws nothing on a one-language site. |
 | `[gl-locale]` | The current language's link prefix (`fa` on `/fa/…`, empty on the default language). Build links that stay in the visitor's language. |
+| `[gl-breadcrumb]` | Breadcrumb navigation: Home › parent pages › this page, drawn from the page tree and linked in the visitor's language. Empty on the home page, so a theme header can keep it on every page. Attributes: `class`, `home` (first step's label), `separator` (default `/`). |
 | `[gl-menu-<slug>]` | A menu made with `create_menu` / `set_menu_items`: slug `main` is `[gl-menu-main]`. Its layout is stored **on the menu** (`orientation`: `horizontal` row with fly-out sub-menus or `vertical` tree; `mobileMode`: `collapse` = a three-bar toggle with the sub-menus as a cascade, `stack`, `keep`) - set it with `create_menu` / `update_menu`, and the shortcode follows it. A placement can still override with `orientation`, `mobile` and `label` (the nav's accessible name). The place for site-wide links. |
 | `[gl-social]` | The social-links panel built from the owner's settings (a link with no value is left out). |
 | `[gl-theme-toggle]` | The dark/light switch. Put it **once**, in the theme layout. |
 | `[gl-map]` | The site’s own location (panel: Settings ▸ Google ▸ Location) as an interactive map, with the address and a directions link under it. Draws nothing until the owner sets a location. | `title`, `height`, `zoom`, `button`, `class` |
 | `[gl-map-pin]` | The same map as a **picture with the site’s logo as the pin**. Needs a Maps API key in the same panel; without one it draws the interactive map instead. | `title`, `height`, `zoom`, `button`, `class` |
+| `[gl-business-phone]` | The business phone as a `tel:` link, from the details imported from the Google Business Profile (Settings ▸ Google, or `business_info`). Empty until imported. | `class` |
+| `[gl-business-address]` | The business address, same source. | `class` |
+| `[gl-business-hours]` | The opening hours, one line per weekday in the page's language, plus upcoming special days. | `closed`, `class` |
+| `[gl-business-info]` | Phone, address and hours together. | `closed`, `class` |
+| `[gl-video]` | A video as a background, banner, inline clip or a film **played by the scroll bar**, with automatic quality (two files), lazy loading, and an optional transparent background. The file has to be encoded for it: read `get_guide("video")` and tell the owner what to do before they upload. | `mode`, `src`, `mid`, `portrait`, `portraitmid`, `portraitposter`, `poster`, `alpha`, `webm`, `height`, `width`, `scroll`, `fit`, `position`, `load`, `loop`, `controls`, `label`, `class` |
 
 ## Pictures
 
@@ -163,3 +169,12 @@ Only when the owner has set them up; ask before using.
 | `[gl-anim]` | Turns on the entrance animations for the elements that ask for them. |
 
 Prefer a built-in over writing the same markup: it follows the site's branding and works on the designer's canvas.
+
+## Galleries
+
+A gallery is the pictures of **one media-library folder**, each with a title (required), a description and a date (optional), drawn in
+one of five layouts. The full reference - making one, syncing it, the layouts and their parameters - is `gallery`.
+
+| Code | What it does | Parameters worth knowing |
+|---|---|---|
+| `[gl-gallery]` | The pictures of one gallery. | `name` (its slug, from `list_galleries`), `model` (`grid` `waves` `orbit` `globe` `json`; default is the gallery's own), `title`, `columns`, `height`, `fill` |

@@ -65,7 +65,7 @@ then do steps 10-12.
 ## 5. A blog with a few starter posts
 
 1. `create_category` (3-5 broad), `create_tag` (the specific ones you will really use).
-2. `create_post` ×N as drafts, each with category, 2-4 tags, seo title/description, one real image with alt text.
+2. `create_post` ×N as drafts, each with category, 2-4 tags, seo title/description, and a header `image` (required to publish) with alt text.
 3. Add a blog entry to the main menu (`CUSTOM`, `/blog`) and a `[gl-blog-list limit="3"]` strip to the home page (check its parameters with
    `list_global_shortcodes {filter: "blog"}`).
 4. Make the blog's header and footer match the theme: `set_site_frame`.

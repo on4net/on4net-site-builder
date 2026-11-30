@@ -8,7 +8,7 @@ A Claude skill for building, redesigning and editing a website on an **ON4NET** 
 | Path | Purpose |
 |---|---|
 | `SKILL.md` | The main guide: session start, model, build order, rules, quality bar, tool map |
-| `reference/` | Topic guides read on demand (`structure`, `shortcodes`, `builtins`, `theme-and-style`, `content-and-data`, `blueprint`, `google`, `recipes`) |
+| `reference/` | Topic guides read on demand (`structure`, `shortcodes`, `builtins`, `video`, `theme-and-style`, `content-and-data`, `blueprint`, `google`, `recipes`) |
 | `design-director/` | The bundled design skill `on4net-design-director` (brand discovery, visual direction, animation) |
 
 ## Connecting the MCP server
