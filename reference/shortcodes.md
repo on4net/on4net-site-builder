@@ -125,6 +125,27 @@ truth, with each one's parameters. The families:
 
 Prefer a built-in over writing the same markup: it follows the site's branding and works on the designer's canvas.
 
+## The business: `st-…` (shop, services, booking)
+
+Built in like the `gl-` codes, but they draw the site's **own business** (Site panel -> Business), so they show something only where the
+owner has opened it: ask before using one. `list_global_shortcodes {filter: "st-"}` answers each one's parameters.
+
+| Codes | Use |
+|---|---|
+| `[st-booking login="/dashboard/login" tables="no"]` | booking of a service (`tables="yes"` also offers a table): branch, services, day, a free time, then name, e-mail and mobile. **No account is needed** - one is made and the visitor is told. Its words are English unless replaced with `labels="name=text"` pairs separated by a pipe (the parameter's description lists the names), so write them in the page's language. |
+| `[st-products]` `[st-product product="{{product}}"]` `[st-price]` `[st-categories]` `[st-search action="/shop"]` | the catalog, with the store's own prices - never type a price into the page |
+| `[st-add-to-cart]` `[st-cart-count]` `[st-cart checkout="/checkout"]` `[st-checkout thanks="/thanks"]` | basket and checkout |
+| `[st-loyalty login="/dashboard/login"]` | the signed-in customer's points, level and bookings (can cancel a coming one) - put it on a "my account" page of a salon or other booking business |
+| `[st-account]` `[st-orders]` `[st-order]` `[st-reviews]` `[st-wishlist]` | the buyer's side |
+
+**Setting booking up** (key scope `booking`; the owner first opens the business in the panel): `get_booking_setup`, then
+`save_booking_branch` (hours, time zone) -> `save_booking_service` for each (price, minutes) -> `save_booking_staff` for each
+(branch, serviceIds) -> `set_points_program`. Ask the owner for names, prices, hours and the points rate; never make them up. Then
+a page with `[st-booking]` and a "my account" page with `[st-loyalty]`.
+
+A booking page is an ordinary page with `[st-booking]` in one of its sections; link to it from the menu. A product page declares
+`queryParams: [{key: "product"}]` and passes `{{product}}` on. The look follows the `--st-*` CSS variables.
+
 ## The blog: `[gl-blog-list]`
 
 One code covers the blog: written anywhere a shortcode may go, it lists this site's posts. The read happens on the server while

@@ -121,7 +121,7 @@ Follow it unless the site already has the earlier layers. Each step lists its to
 | 1 | **Foundation: the theme layout.** One canvas with header, the `[SYS-PAGE-CONTENT]` slot and footer; the logo, menu and language switcher as built-ins; the site's CSS. Then give the **site frame** (blog, search, contact) the same header and footer. | `create_theme_layout` / `update_theme_layout`, `set_site_frame` |
 | 2 | **Elements** the sections will share (button, card, heading style). Skip if the built-ins (`gl-el-button`, `gl-el-heading`) are enough. | `create_element` |
 | 3 | **Sections**, one per band. A reusable element supplies parameters and defaults; each section makes element calls with its own values. A piece used elsewhere is an element (step 2), not a section. | `create_section` |
-| 4 | **Media.** Upload images first, set alt text, use the returned urls; a picture far larger than it is drawn gets `resize_media` and the copy's url. | `upload_media`, `create_upload_link`, `resize_media`, `set_media_alt` |
+| 4 | **Media.** Upload images first, set alt text, use the returned urls; a picture too large or heavy can get `resize_media`, which replaces it at the same url (ask first). | `upload_media`, `create_upload_link`, `resize_media`, `set_media_alt` |
 | 5 | **Menus.** Create the menu, then fill it with ids of pages that exist (so create pages first, then `set_menu_items`). | `create_menu`, `set_menu_items` |
 | 6 | **Pages** as drafts, each with its content, theme, address and SEO. A second set with `audience: "dashboard"` is the customer panel. | `create_page` |
 | 7 | **Blog**: categories and tags first, then posts as drafts. | `create_category`, `create_tag`, `create_post` |
@@ -214,8 +214,12 @@ show the user the diff, then `apply_blueprint`. Use the granular tools for every
 **Pages:** `list_pages` `get_page` `render_page` `create_page` `update_page` `publish_page` `delete_page`
 **Redirects:** `list_redirects` `create_redirect` `update_redirect` `delete_redirect` (old address -> a page of this site, real 301; `old/*` moves a folder; see `google` for when)
 **Shop translations** (scope `shop`; only a site that opened its shop): `list_shop_products` `list_shop_categories` (names and ids, no prices) `get_shop_translation_info` `list_shop_translations` `set_shop_translations` `delete_shop_translations` (the catalog's name and description in other languages; an empty value removes one; never the shop's own language)
+
+**Booking setup** (scope `booking`; only a site that opened its business): `get_booking_setup` `save_booking_branch` `save_booking_service` `save_booking_staff` `set_booking_options` `set_points_program` - read the setup first, use the owner's own prices and hours; how to do it is in `reference/shortcodes.md` (the business)
 **Navigation:** `list_menus` `get_menu` `create_menu` `update_menu` `set_menu_items` `delete_menu`
 **Media:** `list_media` `upload_media` `create_upload_link` `resize_media` `set_media_alt`
+**Connections** (`connections` scope): `list_sources` `create_source` `update_source` `test_source` (opens the address, imports nothing - use it first) `refresh_source` `set_source_active` `delete_source`; `list_webhooks` `create_webhook` (its signing secret is shown once) `update_webhook` `set_webhook_active` `delete_webhook`. A source makes the server open the address you give, so use only addresses the user named; a webhook for form entries or messages, a secret rotation and a resend are the panel's.
+
 **FAQ** (`faq` scope): `list_faq` `create_faq` `update_faq` `delete_faq` `list_faq_questions` `answer_faq_question` (mails the asker) `reject_faq_question`; `[gl-faq group="..."]` draws it - see `content-and-data`.
 
 **Galleries:** `list_galleries` `get_gallery` `preview_gallery_folder` `create_gallery` `update_gallery` `set_gallery_items` `sync_gallery` `delete_gallery` (a gallery follows one media folder; `[gl-gallery name="slug" model="..."]` shows it; see `gallery`)

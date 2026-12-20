@@ -78,7 +78,7 @@ set_menu_items {menuId, items: [
 ```
 upload_media {sourceUrl: "https://…/photo.jpg", folder: "team", optimize: true}   → { url: "/uploads/…" }
 create_upload_link {folder: "team"}   → { url } — for a file on the PERSON's computer: show them the link, they upload in their browser (10 min, 5 files), then list_media finds it
-resize_media {url, percent: 50}   → { url: "/uploads/photo-50pct.png" } — a smaller copy beside the original; the original stays, so nothing that already points at it changes
+resize_media {url, compress: "medium"}   → { url } — REPLACES the file at the same url (no undo); same dimensions, fewer bytes. percent: 50 makes fewer pixels instead; dryRun: true only reports the size
 set_media_alt {url, altText: "Ana Ruiz, founder, in the workshop"}
 list_media {path: "team"}
 ```
@@ -87,8 +87,9 @@ list_media {path: "team"}
 - Alt text: what the image shows or what it is *for*, in the page's language, under about 125 characters, no "image of". Decorative
   images get `alt=""` in the markup.
 - Choose sensible sizes (a hero rarely needs more than ~1600px wide); `optimize: true` lets the platform recompress.
-- A file already in the library that is far bigger than it is drawn: `resize_media` with a `percent` (10-90) makes a smaller copy
-  and answers its url - point the page at the copy. Pictures (jpg, png, webp, avif, gif) and clips (mp4, webm) only.
+- A file already in the library that is too heavy: `resize_media` **replaces it at the same url** and cannot be undone, so ask the
+  person first. `percent` (10-90) when it is far bigger than it is drawn; `compress` (low/medium/high; jpg, png, webp, avif) to keep
+  the dimensions. Pictures (jpg, png, webp, avif, gif) and clips (mp4, webm) only; gif and clips take `percent` only.
 - Reuse what is in the library (`list_media`) before uploading a duplicate.
 - Allowed: jpg, png, webp, gif, avif, svg, ico, mp4, webm, pdf and the fonts woff, woff2, ttf, otf - at most **10 MB** each, **100 MB** for a
   video (mp4/webm) and **800 KB** for a picture (jpg, png, webp, gif, avif - shrink or resize it before uploading). Anything else is refused.
@@ -139,6 +140,17 @@ confirmed questions, answers a `pending` question once (at most 30 answers an ho
   is part of the page itself.
 - `group` is the list a question belongs to: `[gl-faq-ask group="pricing"]` puts the answer on the pricing page's list, so the two
   codes must agree.
+
+## Connections: sources and webhooks
+
+With the **`connections` scope** (plus `data` for a source, which writes into a table) a key sets up what the site reads from outside and what it calls. A **source** reads a feed (`rss`) or a
+JSON endpoint into a data table: `create_source` (address, the table's id, and a `mapping` of table field -> dotted path in the item), then
+`test_source` (opens the address, shows what came back, imports nothing), then `refresh_source` - or `schedule` hourly/daily. The server
+opens the address you give, so use only one the user named; a private or internal address is refused. A credential goes in `secret`
+(write-only, never shown again), never in `headers`. `update_source` keeps what you do not send. A **webhook** calls an address with a
+signed message when `page.published` or `sync.finished` happens (`create_webhook` answers its signing `secret` once - hand it to whoever
+runs the receiver). Form entries and messages are not offered to a key: a webhook for them, a secret rotation, a resend and the contents
+of a delivery stay in the panel.
 
 ## Forms and data tables
 
